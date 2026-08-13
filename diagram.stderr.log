@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "C:\Users\Papa\Documents\diags\diagram.py", line 457, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Papa\Documents\diags\diagram.py", line 447, in main
+    generate_image(client, diagram_brief, args.output, references)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Papa\Documents\diags\diagram.py", line 373, in generate_image
+    result = client.images.edit(
+        model=IMAGE_MODEL,
+    ...<5 lines>...
+        response_format="b64_json",
+    )
+  File "C:\Users\Papa\AppData\Roaming\Python\Python314\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Papa\AppData\Roaming\Python\Python314\site-packages\openai\resources\images.py", line 570, in edit
+    return self._post(
+           ~~~~~~~~~~^
+        "/images/edits",
+        ^^^^^^^^^^^^^^^^
+    ...<14 lines>...
+        stream_cls=Stream[ImageEditStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Papa\AppData\Roaming\Python\Python314\site-packages\openai\_base_client.py", line 1332, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Papa\AppData\Roaming\Python\Python314\site-packages\openai\_base_client.py", line 1105, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Unknown parameter: 'response_format'.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': 'unknown_parameter'}}
